@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SimControlCommand",
+  "type": "object",
+  "required": ["vehicle_id", "command", "issued_at"],
+  "properties": {
+    "vehicle_id": { "type": "string", "minLength": 1 },
+    "command": {
+      "type": "string",
+      "enum": [
+        "compressor",
+        "door",
+        "traffic",
+        "dropout",
+        "overlap",
+        "unknown",
+        "healthy",
+        "reset"
+      ]
+    },
+    "params": { "type": "object" },
+    "seed": { "type": "integer" },
+    "issued_at": { "type": "string", "format": "date-time" }
+  }
+}
+

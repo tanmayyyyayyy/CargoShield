@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NormalizedTelemetryEvent",
+  "type": "object",
+  "required": [
+    "vehicle_id",
+    "consignment_id",
+    "event_time",
+    "ingest_time",
+    "lat",
+    "lon",
+    "speed_kmph",
+    "cargo_temp_c",
+    "door_open",
+    "reefer_power_pct",
+    "route_id",
+    "next_drop_id",
+    "eta_min",
+    "source"
+  ],
+  "properties": {
+    "vehicle_id": { "type": "string", "minLength": 1 },
+    "consignment_id": { "type": "string", "minLength": 1 },
+    "event_time": { "type": "string", "format": "date-time" },
+    "ingest_time": { "type": "string", "format": "date-time" },
+    "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+    "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+    "speed_kmph": { "type": "number", "minimum": 0 },
+    "cargo_temp_c": { "type": "number", "minimum": -80, "maximum": 80 },
+    "door_open": { "type": "boolean" },
+    "reefer_power_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "route_id": { "type": "string", "minLength": 1 },
+    "next_drop_id": { "type": "string", "minLength": 1 },
+    "eta_min": { "type": "number", "minimum": 0 },
+    "valid": { "type": "boolean", "default": true },
+    "stop_off_route": { "type": "boolean", "default": false },
+    "source": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "enum": ["starter_kit", "simulated"] }
+    }
+  }
+}
+

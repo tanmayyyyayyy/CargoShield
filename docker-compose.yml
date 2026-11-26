@@ -1,0 +1,51 @@
+services:
+  redpanda:
+    image: redpandadata/redpanda:v24.2.5
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp=1
+      - --memory=512M
+      - --reserve-memory=0M
+      - --node-id=0
+      - --check=false
+      - --kafka-addr=PLAINTEXT://0.0.0.0:29092,OUTSIDE://0.0.0.0:9092
+      - --advertise-kafka-addr=PLAINTEXT://redpanda:29092,OUTSIDE://localhost:9092
+    ports:
+      - "9092:9092"
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  gateway:
+    build: .
+    command: uvicorn pipeline.gateway:app --host 0.0.0.0 --port 8000
+    env_file: .env.example
+    environment:
+      CARGOSHIELD_TRANSPORT: kafka
+      KAFKA_BOOTSTRAP_SERVERS: redpanda:29092
+    ports:
+      - "8000:8000"
+    volumes:
+      - cargoshield_state:/app/.runtime
+    depends_on:
+      redpanda:
+        condition: service_healthy
+
+  dashboard:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - gateway
+
+volumes:
+  cargoshield_state:
+

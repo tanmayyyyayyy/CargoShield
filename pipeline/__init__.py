@@ -1,0 +1,2 @@
+"""CargoShield streaming pipeline package."""
+

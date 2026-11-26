@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ConsignmentMetadata",
+  "type": "object",
+  "required": [
+    "consignment_id",
+    "cargo_class",
+    "value_inr",
+    "drop_id",
+    "window_start_min",
+    "window_end_min",
+    "window_penalty_inr_per_min"
+  ],
+  "properties": {
+    "consignment_id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string" },
+    "cargo_class": { "type": "string", "minLength": 1 },
+    "value_inr": { "type": "number", "minimum": 0 },
+    "drop_id": { "type": "string", "minLength": 1 },
+    "window_start_min": { "type": "number", "minimum": 0 },
+    "window_end_min": { "type": "number", "minimum": 0 },
+    "window_penalty_inr_per_min": { "type": "number", "minimum": 0 }
+  }
+}
+

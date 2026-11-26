@@ -1,0 +1,211 @@
+{
+  "generated_at": "2026-11-26T10:57:01.591450Z",
+  "status": "measured_simulation_evaluation",
+  "params_version": "cfg-2026-11-26-b",
+  "scenario_count": 500,
+  "holdout_fraction": 0.2,
+  "holdout_count": 100,
+  "warning_lead_time": {
+    "cargoshield_median_min": 30.0,
+    "cargoshield_ci95_min": [
+      29.0,
+      30.5
+    ],
+    "fixed_threshold_8c_median_min": 21.0,
+    "rate_of_rise_median_min": 37.0,
+    "improvement_vs_8c_min": 9.0,
+    "improvement_vs_ror_min": -7.0,
+    "fault_runs_evaluated": 227
+  },
+  "cause_attribution": {
+    "overall_accuracy": 0.824,
+    "overall_ci95": [
+      0.788,
+      0.855
+    ],
+    "holdout_accuracy": 0.79,
+    "holdout_ci95": [
+      0.7,
+      0.858
+    ],
+    "chance_baseline": 0.143,
+    "confusion_matrix": {
+      "healthy": {
+        "healthy": 78,
+        "unknown": 2,
+        "delay": 20
+      },
+      "compressor": {
+        "compressor": 100
+      },
+      "door": {
+        "door": 80
+      },
+      "delay": {
+        "delay": 79,
+        "healthy": 1
+      },
+      "mixed": {
+        "compressor": 60
+      },
+      "dropout": {
+        "dropout": 40
+      },
+      "unknown": {
+        "delay": 2,
+        "unknown": 35,
+        "healthy": 3
+      }
+    },
+    "holdout_confusion_matrix": {
+      "healthy": {
+        "healthy": 12,
+        "unknown": 1,
+        "delay": 7
+      },
+      "compressor": {
+        "compressor": 20
+      },
+      "door": {
+        "door": 16
+      },
+      "delay": {
+        "delay": 16
+      },
+      "mixed": {
+        "compressor": 12
+      },
+      "dropout": {
+        "dropout": 8
+      },
+      "unknown": {
+        "unknown": 7,
+        "healthy": 1
+      }
+    }
+  },
+  "false_alarm_rate": {
+    "healthy_runs": 100,
+    "cargoshield_rate": 0.0,
+    "cargoshield_ci95": [
+      0.0,
+      0.037
+    ],
+    "threshold_8c_rate": 0.0,
+    "rate_of_rise_rate": 0.72
+  },
+  "policy_impact": {
+    "human_reaction_delay_min": 15.0,
+    "endangered_consignments_total": 238,
+    "saved_do_nothing_pct": 0.4,
+    "saved_fixed_8c_pct": 54.2,
+    "saved_rate_of_rise_pct": 84.5,
+    "saved_cargoshield_pct": 68.1
+  },
+  "perturbation_sensitivity": {
+    "perturbation_pct": 20,
+    "runs_per_direction": 100,
+    "minus_20_cause_acc": 0.77,
+    "plus_20_cause_acc": 0.69,
+    "minus_20_lead_min": 78.5,
+    "plus_20_lead_min": 24.0,
+    "minus_20_false_alarm": 0.4,
+    "plus_20_false_alarm": 0.15
+  },
+  "stream_chaos_checks": {
+    "duplicates_ignored": 1,
+    "out_of_order_accepted": 1,
+    "late_dropped_gt_60s": 1,
+    "crash_recovery_preserved": true
+  },
+  "latency_benchmarks": [
+    {
+      "trucks": 1,
+      "partitions": 1,
+      "events_processed": 31,
+      "p50_ms": 4.362,
+      "p95_ms": 4.93,
+      "wall_ms": 129.6,
+      "throughput_events_per_sec": 239.2
+    },
+    {
+      "trucks": 100,
+      "partitions": 8,
+      "events_processed": 3100,
+      "p50_ms": 5.684,
+      "p95_ms": 12.731,
+      "wall_ms": 4037.6,
+      "throughput_events_per_sec": 767.8
+    },
+    {
+      "trucks": 1000,
+      "partitions": 8,
+      "events_processed": 31000,
+      "p50_ms": 5.863,
+      "p95_ms": 13.508,
+      "wall_ms": 33919.8,
+      "throughput_events_per_sec": 913.9
+    }
+  ],
+  "latency_bottleneck_note": "Multi-process partition workers remove Python GIL contention across 12 partitions. At 1,000 trucks (31000 events), median latency is 5.863 ms and p95 is 13.508 ms (913.9 ev/s); primary CPU cost is 24-permutation route search + forward TTL integration.",
+  "calibration": [
+    {
+      "bucket": "0-20%",
+      "count": 1277,
+      "mean_predicted_p": 0.008,
+      "empirical_rate": 0.225
+    },
+    {
+      "bucket": "20-40%",
+      "count": 65,
+      "mean_predicted_p": 0.29,
+      "empirical_rate": 0.785
+    },
+    {
+      "bucket": "40-60%",
+      "count": 62,
+      "mean_predicted_p": 0.494,
+      "empirical_rate": 0.823
+    },
+    {
+      "bucket": "60-80%",
+      "count": 69,
+      "mean_predicted_p": 0.709,
+      "empirical_rate": 0.942
+    },
+    {
+      "bucket": "80-100%",
+      "count": 219,
+      "mean_predicted_p": 0.936,
+      "empirical_rate": 1.0
+    }
+  ],
+  "modeled_avoidable_loss": {
+    "mean_inr": 359031.0,
+    "max_inr": 1062135.0,
+    "params_version": "cfg-2026-11-26-b",
+    "disclaimer": "Illustrative modeled scenario comparison using synthetic valuation & simulation parameters; NOT clinical stability data or measured financial savings."
+  },
+  "deliberate_failure_cases": {
+    "dropout": {
+      "scenario_id": "SCN-420-dropout",
+      "seed": 42766,
+      "reported_status": "LOW CONFIDENCE",
+      "reported_confidence": "LOW CONFIDENCE",
+      "reported_cause": "dropout",
+      "ttl_band_min": null,
+      "recommendation": "Telemetry insufficient \u2014 verify reefer & sensor manually",
+      "valid_samples_in_window": 20
+    },
+    "unknown": {
+      "scenario_id": "SCN-460-unknown",
+      "seed": 46646,
+      "reported_status": "SAFE",
+      "reported_confidence": "normal",
+      "reported_cause": "healthy",
+      "ttl_band_min": null,
+      "recommendation": "Continue current route and monitor",
+      "valid_samples_in_window": 21
+    }
+  }
+}

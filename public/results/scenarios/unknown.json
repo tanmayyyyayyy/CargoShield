@@ -1,0 +1,1184 @@
+{
+  "vehicle_id": "TRK-007",
+  "window_end": "2026-11-25T10:36:00Z",
+  "scenario": "unknown",
+  "scenario_label": "Unmodeled insulation fault",
+  "generated_at": "2026-11-26T10:57:03.621064Z",
+  "mode": "low",
+  "banner": "Unmodeled insulation fault \u00b7 All telemetry and exposure parameters are synthetic.",
+  "params_version": "cfg-2026-11-26-b",
+  "thresholds": {
+    "safe_max_risk": 0.05,
+    "safe_min_margin_min": 20.0,
+    "action_min_risk": 0.3,
+    "stale_after_sec": 60.0,
+    "min_valid_samples": 4.0,
+    "eta_sigma_fraction": 0.15,
+    "cause_mixed_delta": 0.2
+  },
+  "processing_ms": 2.782,
+  "ingest_to_decision_ms": 3.982,
+  "vehicle": {
+    "id": "TRK-007",
+    "route": "R-12 \u00b7 Jaipur to Ajmer",
+    "lat": 27.07507,
+    "lon": 76.00173,
+    "speed_kmph": 47.2,
+    "reefer_power_pct": 78.0,
+    "door_open": false,
+    "cargo_temp_c": 7.28,
+    "next_stop": "D-B",
+    "eta_min": 46.3
+  },
+  "consignments": [
+    {
+      "id": "C-007-A",
+      "name": "Diagnostic reagents",
+      "cargo_class": "reagents",
+      "drop_id": "D-A",
+      "value_inr": 220000.0,
+      "status": "LOW CONFIDENCE",
+      "budget_pct": 81.5,
+      "ttl_min": 125.8,
+      "ttl_band_min": [
+        122.8,
+        129.2
+      ],
+      "eta_min": 29.3,
+      "p_arrival_after_loss": 0.0,
+      "confidence": "LOW CONFIDENCE"
+    },
+    {
+      "id": "C-007-B",
+      "name": "Vaccine consignment",
+      "cargo_class": "vaccine",
+      "drop_id": "D-B",
+      "value_inr": 480000.0,
+      "status": "LOW CONFIDENCE",
+      "budget_pct": 54.4,
+      "ttl_min": 97.8,
+      "ttl_band_min": [
+        95.5,
+        100.0
+      ],
+      "eta_min": 46.3,
+      "p_arrival_after_loss": 0.0,
+      "confidence": "LOW CONFIDENCE"
+    },
+    {
+      "id": "C-007-C",
+      "name": "Fresh dairy cultures",
+      "cargo_class": "cultures",
+      "drop_id": "D-C",
+      "value_inr": 145000.0,
+      "status": "LOW CONFIDENCE",
+      "budget_pct": 84.8,
+      "ttl_min": 117.5,
+      "ttl_band_min": [
+        114.8,
+        120.5
+      ],
+      "eta_min": 63.3,
+      "p_arrival_after_loss": 0.0,
+      "confidence": "LOW CONFIDENCE"
+    },
+    {
+      "id": "C-007-D",
+      "name": "Insulin cartons",
+      "cargo_class": "insulin",
+      "drop_id": "D-D",
+      "value_inr": 360000.0,
+      "status": "LOW CONFIDENCE",
+      "budget_pct": 76.8,
+      "ttl_min": 116.5,
+      "ttl_band_min": [
+        113.5,
+        119.5
+      ],
+      "eta_min": 80.3,
+      "p_arrival_after_loss": 0.001,
+      "confidence": "LOW CONFIDENCE"
+    }
+  ],
+  "cause": {
+    "label": "unknown",
+    "scores": {
+      "compressor": 0.0,
+      "door": 0.0,
+      "delay": 0.0
+    },
+    "signals": [
+      "slope_up_without_reefer_or_door_fault"
+    ]
+  },
+  "plans": [
+    {
+      "name": "Recommended reorder",
+      "action": "REORDER",
+      "drops": [
+        "Drop A",
+        "Drop B",
+        "Drop D",
+        "Drop C"
+      ],
+      "modeled_objective_inr": 283.0,
+      "current": false,
+      "recommended": true
+    },
+    {
+      "name": "Alternative 1",
+      "action": "REORDER",
+      "drops": [
+        "Drop B",
+        "Drop A",
+        "Drop D",
+        "Drop C"
+      ],
+      "modeled_objective_inr": 283.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 2",
+      "action": "REORDER",
+      "drops": [
+        "Drop A",
+        "Drop D",
+        "Drop B",
+        "Drop C"
+      ],
+      "modeled_objective_inr": 470.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 3",
+      "action": "REORDER",
+      "drops": [
+        "Drop D",
+        "Drop A",
+        "Drop B",
+        "Drop C"
+      ],
+      "modeled_objective_inr": 470.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Current order",
+      "action": "REORDER",
+      "drops": [
+        "Drop A",
+        "Drop B",
+        "Drop C",
+        "Drop D"
+      ],
+      "modeled_objective_inr": 906.0,
+      "current": true,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 4",
+      "action": "REORDER",
+      "drops": [
+        "Drop B",
+        "Drop A",
+        "Drop C",
+        "Drop D"
+      ],
+      "modeled_objective_inr": 906.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 5",
+      "action": "REORDER",
+      "drops": [
+        "Drop A",
+        "Drop C",
+        "Drop B",
+        "Drop D"
+      ],
+      "modeled_objective_inr": 1094.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 6",
+      "action": "REORDER",
+      "drops": [
+        "Drop C",
+        "Drop A",
+        "Drop B",
+        "Drop D"
+      ],
+      "modeled_objective_inr": 1094.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 7",
+      "action": "REORDER",
+      "drops": [
+        "Drop B",
+        "Drop D",
+        "Drop A",
+        "Drop C"
+      ],
+      "modeled_objective_inr": 8283.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 8",
+      "action": "REORDER",
+      "drops": [
+        "Drop D",
+        "Drop B",
+        "Drop A",
+        "Drop C"
+      ],
+      "modeled_objective_inr": 8283.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 9",
+      "action": "REORDER",
+      "drops": [
+        "Drop B",
+        "Drop C",
+        "Drop A",
+        "Drop D"
+      ],
+      "modeled_objective_inr": 8906.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 10",
+      "action": "REORDER",
+      "drops": [
+        "Drop C",
+        "Drop B",
+        "Drop A",
+        "Drop D"
+      ],
+      "modeled_objective_inr": 8906.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 11",
+      "action": "REORDER",
+      "drops": [
+        "Drop B",
+        "Drop C",
+        "Drop D",
+        "Drop A"
+      ],
+      "modeled_objective_inr": 21641.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 12",
+      "action": "REORDER",
+      "drops": [
+        "Drop B",
+        "Drop D",
+        "Drop C",
+        "Drop A"
+      ],
+      "modeled_objective_inr": 21641.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 13",
+      "action": "REORDER",
+      "drops": [
+        "Drop C",
+        "Drop B",
+        "Drop D",
+        "Drop A"
+      ],
+      "modeled_objective_inr": 21641.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 14",
+      "action": "REORDER",
+      "drops": [
+        "Drop D",
+        "Drop B",
+        "Drop C",
+        "Drop A"
+      ],
+      "modeled_objective_inr": 21641.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 15",
+      "action": "REORDER",
+      "drops": [
+        "Drop C",
+        "Drop D",
+        "Drop B",
+        "Drop A"
+      ],
+      "modeled_objective_inr": 21829.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 16",
+      "action": "REORDER",
+      "drops": [
+        "Drop D",
+        "Drop C",
+        "Drop B",
+        "Drop A"
+      ],
+      "modeled_objective_inr": 21829.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Cold-store diversion",
+      "action": "DIVERT_COLD_STORE",
+      "drops": [
+        "Cold Store CS1",
+        "Drop A",
+        "Drop B",
+        "Drop D",
+        "Drop C"
+      ],
+      "modeled_objective_inr": 38000.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 17",
+      "action": "REORDER",
+      "drops": [
+        "Drop A",
+        "Drop C",
+        "Drop D",
+        "Drop B"
+      ],
+      "modeled_objective_inr": 48090.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 18",
+      "action": "REORDER",
+      "drops": [
+        "Drop A",
+        "Drop D",
+        "Drop C",
+        "Drop B"
+      ],
+      "modeled_objective_inr": 48090.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 19",
+      "action": "REORDER",
+      "drops": [
+        "Drop C",
+        "Drop A",
+        "Drop D",
+        "Drop B"
+      ],
+      "modeled_objective_inr": 48090.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 20",
+      "action": "REORDER",
+      "drops": [
+        "Drop D",
+        "Drop A",
+        "Drop C",
+        "Drop B"
+      ],
+      "modeled_objective_inr": 48090.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 21",
+      "action": "REORDER",
+      "drops": [
+        "Drop C",
+        "Drop D",
+        "Drop A",
+        "Drop B"
+      ],
+      "modeled_objective_inr": 56090.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Alternative 22",
+      "action": "REORDER",
+      "drops": [
+        "Drop D",
+        "Drop C",
+        "Drop A",
+        "Drop B"
+      ],
+      "modeled_objective_inr": 56090.0,
+      "current": false,
+      "recommended": false
+    },
+    {
+      "name": "Backup vehicle dispatch",
+      "action": "DISPATCH_BACKUP",
+      "drops": [
+        "Backup Van",
+        "Drop A",
+        "Drop B",
+        "Drop D",
+        "Drop C"
+      ],
+      "modeled_objective_inr": 68000.0,
+      "current": false,
+      "recommended": false
+    }
+  ],
+  "recommendation": {
+    "action": "MANUAL_CHECK",
+    "text": "Telemetry insufficient \u2014 verify reefer & sensor manually",
+    "shipment_id": "C-007-D",
+    "reason": "Unknown signal \u00b7 slope_up_without_reefer_or_door_fault. Projection is a model estimate.",
+    "current_objective_inr": 906.0,
+    "best_objective_inr": 283.0,
+    "avoidable_loss_inr": 623.0
+  },
+  "timeline": [
+    {
+      "minute": 0.0,
+      "temperature_c": 4.08,
+      "budget_pct": 62.0,
+      "eta_min": 48.4,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 0.5,
+      "temperature_c": 4.13,
+      "budget_pct": 61.9,
+      "eta_min": 45.9,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 1.0,
+      "temperature_c": 4.17,
+      "budget_pct": 61.8,
+      "eta_min": 47.5,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 1.5,
+      "temperature_c": 4.39,
+      "budget_pct": 61.7,
+      "eta_min": 46.9,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 2.0,
+      "temperature_c": 4.41,
+      "budget_pct": 61.6,
+      "eta_min": 47.9,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 2.5,
+      "temperature_c": 4.37,
+      "budget_pct": 61.5,
+      "eta_min": 45.3,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 3.0,
+      "temperature_c": 4.41,
+      "budget_pct": 61.4,
+      "eta_min": 45.1,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 3.5,
+      "temperature_c": 4.54,
+      "budget_pct": 61.3,
+      "eta_min": 47.7,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 4.0,
+      "temperature_c": 4.54,
+      "budget_pct": 61.2,
+      "eta_min": 48.3,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 4.5,
+      "temperature_c": 4.56,
+      "budget_pct": 61.1,
+      "eta_min": 44.5,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 5.0,
+      "temperature_c": 4.56,
+      "budget_pct": 61.0,
+      "eta_min": 48.5,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 5.5,
+      "temperature_c": 4.64,
+      "budget_pct": 60.8,
+      "eta_min": 49.3,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 6.0,
+      "temperature_c": 4.62,
+      "budget_pct": 60.7,
+      "eta_min": 45.4,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 6.5,
+      "temperature_c": 4.64,
+      "budget_pct": 60.6,
+      "eta_min": 46.2,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 7.0,
+      "temperature_c": 4.68,
+      "budget_pct": 60.5,
+      "eta_min": 47.3,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 7.5,
+      "temperature_c": 4.68,
+      "budget_pct": 60.4,
+      "eta_min": 45.0,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 8.0,
+      "temperature_c": 4.76,
+      "budget_pct": 60.3,
+      "eta_min": 47.3,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 8.5,
+      "temperature_c": 4.78,
+      "budget_pct": 60.2,
+      "eta_min": 47.2,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 9.0,
+      "temperature_c": 4.76,
+      "budget_pct": 60.1,
+      "eta_min": 46.4,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 9.5,
+      "temperature_c": 4.66,
+      "budget_pct": 60.0,
+      "eta_min": 50.1,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 10.0,
+      "temperature_c": 4.7,
+      "budget_pct": 59.9,
+      "eta_min": 46.8,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 10.5,
+      "temperature_c": 4.94,
+      "budget_pct": 59.8,
+      "eta_min": 47.0,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 11.0,
+      "temperature_c": 4.94,
+      "budget_pct": 59.7,
+      "eta_min": 48.6,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 11.5,
+      "temperature_c": 4.95,
+      "budget_pct": 59.6,
+      "eta_min": 44.0,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 12.0,
+      "temperature_c": 4.92,
+      "budget_pct": 59.5,
+      "eta_min": 47.9,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 12.5,
+      "temperature_c": 5.01,
+      "budget_pct": 59.4,
+      "eta_min": 47.0,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 13.0,
+      "temperature_c": 5.08,
+      "budget_pct": 59.3,
+      "eta_min": 45.3,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 13.5,
+      "temperature_c": 5.06,
+      "budget_pct": 59.2,
+      "eta_min": 49.4,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 14.0,
+      "temperature_c": 5.25,
+      "budget_pct": 59.1,
+      "eta_min": 47.9,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 14.5,
+      "temperature_c": 5.27,
+      "budget_pct": 59.0,
+      "eta_min": 46.6,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 15.0,
+      "temperature_c": 5.3,
+      "budget_pct": 58.9,
+      "eta_min": 48.8,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 15.5,
+      "temperature_c": 5.34,
+      "budget_pct": 58.7,
+      "eta_min": 46.1,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 16.0,
+      "temperature_c": 5.38,
+      "budget_pct": 58.6,
+      "eta_min": 48.5,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 16.5,
+      "temperature_c": 5.47,
+      "budget_pct": 58.5,
+      "eta_min": 50.4,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 17.0,
+      "temperature_c": 5.55,
+      "budget_pct": 58.4,
+      "eta_min": 46.1,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 17.5,
+      "temperature_c": 5.52,
+      "budget_pct": 58.3,
+      "eta_min": 47.1,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 18.0,
+      "temperature_c": 5.63,
+      "budget_pct": 58.2,
+      "eta_min": 45.5,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 18.5,
+      "temperature_c": 5.66,
+      "budget_pct": 58.1,
+      "eta_min": 44.6,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 19.0,
+      "temperature_c": 5.66,
+      "budget_pct": 58.0,
+      "eta_min": 46.4,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 19.5,
+      "temperature_c": 5.72,
+      "budget_pct": 57.9,
+      "eta_min": 47.7,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 20.0,
+      "temperature_c": 5.73,
+      "budget_pct": 57.8,
+      "eta_min": 50.7,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 20.5,
+      "temperature_c": 5.79,
+      "budget_pct": 57.7,
+      "eta_min": 44.8,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 21.0,
+      "temperature_c": 5.93,
+      "budget_pct": 57.6,
+      "eta_min": 50.3,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 21.5,
+      "temperature_c": 5.95,
+      "budget_pct": 57.5,
+      "eta_min": 46.3,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 22.0,
+      "temperature_c": 5.99,
+      "budget_pct": 57.4,
+      "eta_min": 46.8,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 22.5,
+      "temperature_c": 6.03,
+      "budget_pct": 57.3,
+      "eta_min": 47.5,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 23.0,
+      "temperature_c": 6.05,
+      "budget_pct": 57.2,
+      "eta_min": 48.3,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 23.5,
+      "temperature_c": 6.16,
+      "budget_pct": 57.1,
+      "eta_min": 49.1,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 24.0,
+      "temperature_c": 6.11,
+      "budget_pct": 57.0,
+      "eta_min": 50.7,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 24.5,
+      "temperature_c": 6.2,
+      "budget_pct": 56.9,
+      "eta_min": 47.0,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 25.0,
+      "temperature_c": 6.22,
+      "budget_pct": 56.8,
+      "eta_min": 48.5,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 25.5,
+      "temperature_c": 6.35,
+      "budget_pct": 56.6,
+      "eta_min": 50.6,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 26.0,
+      "temperature_c": 6.32,
+      "budget_pct": 56.5,
+      "eta_min": 48.9,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 26.5,
+      "temperature_c": 6.39,
+      "budget_pct": 56.4,
+      "eta_min": 46.9,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 27.0,
+      "temperature_c": 6.52,
+      "budget_pct": 56.3,
+      "eta_min": 47.9,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 27.5,
+      "temperature_c": 6.5,
+      "budget_pct": 56.2,
+      "eta_min": 48.9,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 28.0,
+      "temperature_c": 6.46,
+      "budget_pct": 56.1,
+      "eta_min": 48.0,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 28.5,
+      "temperature_c": 6.57,
+      "budget_pct": 56.0,
+      "eta_min": 48.9,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 29.0,
+      "temperature_c": 6.63,
+      "budget_pct": 55.9,
+      "eta_min": 48.6,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 29.5,
+      "temperature_c": 6.65,
+      "budget_pct": 55.8,
+      "eta_min": 51.7,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 30.0,
+      "temperature_c": 6.81,
+      "budget_pct": 55.7,
+      "eta_min": 47.9,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 30.5,
+      "temperature_c": 6.76,
+      "budget_pct": 55.6,
+      "eta_min": 50.7,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 31.0,
+      "temperature_c": 6.82,
+      "budget_pct": 55.5,
+      "eta_min": 48.4,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 31.5,
+      "temperature_c": 6.86,
+      "budget_pct": 55.4,
+      "eta_min": 47.9,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 32.0,
+      "temperature_c": 6.87,
+      "budget_pct": 55.3,
+      "eta_min": 48.5,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 32.5,
+      "temperature_c": 6.82,
+      "budget_pct": 55.2,
+      "eta_min": 47.2,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 33.0,
+      "temperature_c": 7.02,
+      "budget_pct": 55.1,
+      "eta_min": 49.8,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 33.5,
+      "temperature_c": 6.99,
+      "budget_pct": 55.0,
+      "eta_min": 48.6,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 34.0,
+      "temperature_c": 7.15,
+      "budget_pct": 54.9,
+      "eta_min": 45.3,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 34.5,
+      "temperature_c": 7.08,
+      "budget_pct": 54.8,
+      "eta_min": 48.3,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 35.0,
+      "temperature_c": 7.11,
+      "budget_pct": 54.7,
+      "eta_min": 49.1,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 35.5,
+      "temperature_c": 7.24,
+      "budget_pct": 54.5,
+      "eta_min": 48.2,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 36.0,
+      "temperature_c": 7.28,
+      "budget_pct": 54.4,
+      "eta_min": 46.3,
+      "low": 2.0,
+      "high": 8.0
+    },
+    {
+      "minute": 41.0,
+      "temperature_c": 7.73,
+      "budget_pct": 53.4,
+      "eta_min": 46.3,
+      "low": 2.0,
+      "high": 8.0,
+      "projected": true
+    },
+    {
+      "minute": 46.0,
+      "temperature_c": 8.18,
+      "budget_pct": 52.3,
+      "eta_min": 46.3,
+      "low": 2.0,
+      "high": 8.0,
+      "projected": true
+    },
+    {
+      "minute": 51.0,
+      "temperature_c": 8.62,
+      "budget_pct": 51.1,
+      "eta_min": 46.3,
+      "low": 2.0,
+      "high": 8.0,
+      "projected": true
+    },
+    {
+      "minute": 56.0,
+      "temperature_c": 9.07,
+      "budget_pct": 49.8,
+      "eta_min": 46.3,
+      "low": 2.0,
+      "high": 8.0,
+      "projected": true
+    },
+    {
+      "minute": 61.0,
+      "temperature_c": 9.52,
+      "budget_pct": 48.3,
+      "eta_min": 46.3,
+      "low": 2.0,
+      "high": 8.0,
+      "projected": true
+    },
+    {
+      "minute": 66.0,
+      "temperature_c": 9.97,
+      "budget_pct": 46.6,
+      "eta_min": 46.3,
+      "low": 2.0,
+      "high": 8.0,
+      "projected": true
+    }
+  ],
+  "evidence": {
+    "sample_count": 21,
+    "stale_after_sec": 60,
+    "last_event_sec": 0.0,
+    "watermark_dropped_count": 0,
+    "source": "streaming processor"
+  },
+  "fleet_join": {
+    "joined_vehicles_count": 2,
+    "needs_relief": false,
+    "selected_target": {
+      "target_type": "backup_truck",
+      "target_id": "TRK-008",
+      "target_label": "Backup Truck TRK-008 (live GPS)",
+      "lat": 26.8224,
+      "lon": 75.6073,
+      "distance_km": 48.14,
+      "intercept_eta_min": 64.6,
+      "feasible_before_ttl": true
+    },
+    "candidates": [
+      {
+        "target_type": "backup_truck",
+        "target_id": "TRK-008",
+        "target_label": "Backup Truck TRK-008 (live GPS)",
+        "lat": 26.8224,
+        "lon": 75.6073,
+        "distance_km": 48.14,
+        "intercept_eta_min": 64.6,
+        "feasible_before_ttl": true
+      },
+      {
+        "target_type": "cold_store",
+        "target_id": "CS1",
+        "target_label": "CS1 \u00b7 Bagru Cold Hub",
+        "lat": 26.865,
+        "lon": 75.65,
+        "distance_km": 41.96,
+        "intercept_eta_min": 69.9,
+        "feasible_before_ttl": true
+      },
+      {
+        "target_type": "cold_store",
+        "target_id": "CS2",
+        "target_label": "CS2 \u00b7 Kishangarh Cold Hub",
+        "lat": 26.585,
+        "lon": 74.867,
+        "distance_km": 125.09,
+        "intercept_eta_min": 188.7,
+        "feasible_before_ttl": false
+      },
+      {
+        "target_type": "cold_store",
+        "target_id": "CS-DEL",
+        "target_label": "CS-DEL \u00b7 Mahipalpur Cold Hub",
+        "lat": 28.53,
+        "lon": 77.11,
+        "distance_km": 195.08,
+        "intercept_eta_min": 288.7,
+        "feasible_before_ttl": false
+      }
+    ],
+    "healthy_siblings": [
+      {
+        "vehicle_id": "TRK-008",
+        "lat": 26.8224,
+        "lon": 75.6073,
+        "route": "R-08 \u00b7 Jaipur Ring to Dudu"
+      }
+    ]
+  },
+  "explanation": {
+    "vehicle_id": "TRK-007",
+    "window_end": "2026-11-25T10:36:00Z",
+    "text": "C-007-D (LOW CONFIDENCE) has 76.8% exposure budget remaining with projected TTL 116 min vs 80 min ETA due to unknown. Recommended action: Telemetry insufficient \u2014 verify reefer & sensor manually (modeled objective INR 283 vs current INR 906, params cfg-2026-11-26-b).",
+    "label": "Explanation, not decision.",
+    "source": "deterministic_summary",
+    "generated_at": "2026-11-26T10:57:03.622630Z"
+  }
+}
